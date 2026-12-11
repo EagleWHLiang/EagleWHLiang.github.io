@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eagle W. H. Liang — AI Research for Trust, Safety, Security &amp; Privacy</title>
-  <meta name="description" content="Eagle Wenhao Liang, PhD candidate at the Australian Institute for Machine Learning (AIML), Adelaide University. Research on model calibration, trustworthy machine learning, and AI for health.">
+  <meta name="description" content="Eagle Wenhao Liang, PhD candidate at the Australian Institute for Machine Learning (AIML), Adelaide University. Research on reliable foundation models: calibration and uncertainty, reasoning and agent reliability, VLM evidence faithfulness, evaluation science, and mechanistic interpretability.">
   <meta name="author" content="Eagle W. H. Liang">
   <link rel="icon" href="assets/eagle.jpeg">
   <link rel="canonical" href="https://eaglewhliang.github.io/">
@@ -14,10 +14,11 @@
   <meta property="og:description" content="PhD Candidate · AI Research for Trust, Safety, Security &amp; Privacy · AIML, Adelaide University">
   <meta property="og:image" content="https://eaglewhliang.github.io/assets/eagle.jpeg">
   <meta property="og:type" content="profile">
+  <meta name="theme-color" content="#05080f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -64,11 +65,13 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="about">
+    <canvas class="hero-canvas" id="net" aria-hidden="true"></canvas>
     <div class="container hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">PhD Candidate · Adelaide, Australia</p>
-        <h1>Eagle&nbsp;W.&nbsp;H. Liang</h1>
-        <p class="hero-sub">AI research for <em>Trust, Safety, Security &amp; Privacy</em> — teaching models to know what they don't know.</p>
+        <p class="eyebrow"><span class="status-dot"></span>PhD Candidate · Adelaide, Australia</p>
+        <h1>Eagle&nbsp;W.&nbsp;H. <span class="grad-text">Liang</span></h1>
+        <p class="hero-sub">AI research for <em class="grad-text">Trust, Safety, Security &amp; Privacy</em> — teaching models to know what they don't know.</p>
+        <p class="hero-cmd"><span class="prompt" aria-hidden="true">$</span> research --focus <span class="typed" id="typed" data-words="reliable-foundation-models|reasoning-reliability|agent-reliability|evidence-faithfulness|uncertainty-quantification|evaluation-science">reliable-foundation-models</span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero-affil">Australian Institute for Machine Learning (AIML) · SA&nbsp;Pathology<br>Adelaide University</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="mailto:w.liang@adelaide.edu.au">w.liang@adelaide.edu.au</a>
@@ -103,10 +106,23 @@
     </div>
   </section>
 
+  <!-- ============ PROPOSITION TICKER ============ -->
+  <div class="ticker" aria-label="Research propositions">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item">Correct Answer <span class="neq">≠</span> Correct Reasoning</span>
+      <span class="ticker-item">Correct Answer <span class="neq">≠</span> Correct Visual Evidence</span>
+      <span class="ticker-item">Attention <span class="neq">≠</span> Causal Evidence</span>
+      <span class="ticker-item">Visual Grounding <span class="neq">≠</span> Evidence Utilization</span>
+      <span class="ticker-item">More Visual Tokens <span class="neq">≠</span> Better Reasoning</span>
+      <span class="ticker-item">Higher Confidence <span class="neq">≠</span> Stronger Visual Support</span>
+      <span class="ticker-item">Lower ECE <span class="neq">≠</span> Safer Decisions</span>
+    </div>
+  </div>
+
   <!-- ============ NEWS ============ -->
   <section class="section" id="news">
     <div class="container">
-      <h2 class="section-title"><span class="tick">//</span> News</h2>
+      <h2 class="section-title"><span class="tick">01 //</span> News</h2>
       <ol class="timeline">
         <li>
           <span class="tl-date">Sep 2026</span>
@@ -172,7 +188,7 @@
   <!-- ============ PUBLICATIONS ============ -->
   <section class="section section-alt" id="publications">
     <div class="container">
-      <h2 class="section-title"><span class="tick">//</span> Publications
+      <h2 class="section-title"><span class="tick">02 //</span> Publications
         <a class="title-link" href="https://scholar.google.com/citations?user=3f4N-oQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       </h2>
 
@@ -306,11 +322,14 @@
     </div>
   </section>
 
-  <!-- ============ RESEARCH SCOPE ============ -->
+  <!-- ============ RESEARCH ============ -->
   <section class="section" id="research">
     <div class="container">
-      <h2 class="section-title"><span class="tick">//</span> Research</h2>
-      <p class="research-intro">My research develops trustworthy and reliable AI, with a focus on medical diagnostics, model calibration, and evidence-based evaluation. I study how confidence, explanations, and model behaviour hold up across data, tasks, and deployment settings.</p>
+      <h2 class="section-title"><span class="tick">03 //</span> Research</h2>
+      <p class="research-intro">My research develops trustworthy and reliable AI, with a focus on model calibration, uncertainty, and evidence-based evaluation. I study how confidence, explanations, and model behaviour hold up across data, tasks, and deployment settings, from medical diagnostics to foundation models and agents.</p>
+      <p class="thesis"><span>Unifying question</span>Is the model right for the right reasons, and does it know when it is not?</p>
+
+      <h3 class="sub-title">Core areas</h3>
       <div class="topic-grid">
         <div class="topic"><h4>Trustworthy Medical AI</h4><p>Reliable and interpretable machine learning for medical imaging and diagnostics, including segmentation and pathology-focused applications.</p></div>
         <div class="topic"><h4>Probability Calibration</h4><p>Training-time objectives and post-hoc methods that make predictive confidence more reliable, especially when validation data are limited.</p></div>
@@ -318,11 +337,88 @@
         <div class="topic"><h4>Robustness and Generalization</h4><p>Evaluation of model reliability under distribution shift, across architectures, and in settings where errors carry practical consequences.</p></div>
       </div>
 
+      <h3 class="sub-title">Research agenda · reliable foundation models</h3>
+      <div class="agenda">
+
+        <article class="agenda-card">
+          <div class="agenda-head"><span class="agenda-no">01</span><h3>Reasoning Reliability</h3></div>
+          <p class="agenda-q">Beyond higher reasoning accuracy: why LLMs reason correctly, when their reasoning fails, and whether they can recognise their own errors. For example, can a widely used confidence signal reliably detect reasoning failure, and if not, what is the mechanism and the fix?</p>
+          <p class="prop">Correct Answer <span class="neq">≠</span> Correct Reasoning</p>
+          <ul class="tags"><li>reasoning faithfulness</li><li>process-level uncertainty</li><li>reasoning collapse</li><li>shortcut reasoning</li><li>test-time scaling failure</li><li>verifiable reasoning</li></ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="agenda-head"><span class="agenda-no">02</span><h3>Agentic AI Reliability</h3></div>
+          <p class="agenda-q">Not another multi-agent framework. I ask how local errors in tool use become task failures, how risk accumulates over long horizons, and when an agent should continue, stop, retry or switch tools. These questions sit at the meeting point of ML, statistics and decision theory.</p>
+          <p class="prop">Step-level Success <span class="neq">≠</span> Task-level Reliability</p>
+          <ul class="tags"><li>tool-call uncertainty</li><li>error propagation</li><li>agent self-verification</li><li>adaptive execution</li><li>long-horizon reliability</li><li>agent evaluation</li></ul>
+        </article>
+
+        <article class="agenda-card wide">
+          <div class="agenda-head"><span class="agenda-no">03</span><h3>VLM Grounding &amp; Evidence Faithfulness</h3></div>
+          <p class="agenda-q">Multimodal research is moving from perception performance to evidence utilisation. I test whether vision-language models actually use the visual evidence they attend to or cite, using counterfactual interventions, matched controls and cross-model validation.</p>
+          <ul class="prop-list">
+            <li class="prop">Correct Answer <span class="neq">≠</span> Correct Visual Evidence</li>
+            <li class="prop">Attention <span class="neq">≠</span> Causal Evidence</li>
+            <li class="prop">Visual Grounding <span class="neq">≠</span> Evidence Utilization</li>
+            <li class="prop">More Visual Tokens <span class="neq">≠</span> Better Reasoning</li>
+            <li class="prop">Higher Confidence <span class="neq">≠</span> Stronger Visual Support</li>
+          </ul>
+          <ul class="tags"><li>counterfactual intervention</li><li>matched controls</li><li>adaptive visual evidence budgets</li><li>cross-model validation</li></ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="agenda-head"><span class="agenda-no">04</span><h3>Diffusion Language Models</h3></div>
+          <p class="agenda-q">Any-order generation is a core selling point of diffusion LLMs, but a flexible order can skip the high-uncertainty tokens that decide a reasoning branch and so narrow the solution space. Compared with mature autoregressive models, many of the basic mechanisms here are still open, and uncertainty is a natural lens for studying them.</p>
+          <p class="prop">Flexible Order <span class="neq">≠</span> Diverse Reasoning</p>
+          <ul class="tags"><li>token uncertainty × denoising order</li><li>error propagation in parallel decoding</li><li>diffusion vs. AR calibration</li><li>uncertainty-driven adaptive denoising</li><li>reasoning diversity</li></ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="agenda-head"><span class="agenda-no">05</span><h3>Evaluation Science</h3></div>
+          <p class="agenda-q">When do evaluation outcomes reflect the model, and when do they reflect evaluation design choices? Rather than proposing yet another benchmark, I use rigorous experimental design and statistics to expose systematic flaws in current evaluation paradigms.</p>
+          <p class="agenda-q callout">Do current VLM grounding metrics measure visual evidence utilisation, or correlated shortcuts?</p>
+          <ul class="tags"><li>benchmark validity</li><li>evaluation sensitivity</li><li>metric reliability</li><li>ranking instability</li><li>confounding factors</li><li>reproducibility</li></ul>
+        </article>
+
+        <article class="agenda-card">
+          <div class="agenda-head"><span class="agenda-no">06</span><h3>Calibration &amp; Uncertainty Quantification</h3></div>
+          <p class="agenda-q">Moving calibration from classifiers to the reliability of LLMs, VLMs and agents:</p>
+          <ul class="shift">
+            <li><span>classification</span><span class="arrow">→</span><b>reasoning calibration</b></li>
+            <li><span>image-level</span><span class="arrow">→</span><b>evidence-level calibration</b></li>
+            <li><span>token confidence</span><span class="arrow">→</span><b>semantic uncertainty</b></li>
+            <li><span>final-answer</span><span class="arrow">→</span><b>step-level uncertainty</b></li>
+            <li><span>ECE minimisation</span><span class="arrow">→</span><b>risk-controlled decisions</b></li>
+            <li><span>post-hoc calibration</span><span class="arrow">→</span><b>uncertainty-aware compute</b></li>
+            <li><span>IID</span><span class="arrow">→</span><b>distribution-shift calibration</b></li>
+          </ul>
+          <p class="mywork">my work →
+            <a href="https://arxiv.org/abs/2609.38936" target="_blank" rel="noopener">SRTS</a>
+            <a href="https://arxiv.org/abs/2609.38917" target="_blank" rel="noopener">Reliability drift</a>
+            <a href="https://arxiv.org/abs/2410.18321" target="_blank" rel="noopener">Focal Calibration Loss</a>
+          </p>
+        </article>
+
+        <article class="agenda-card">
+          <div class="agenda-head"><span class="agenda-no">07</span><h3>Mechanistic Interpretability</h3></div>
+          <p class="agenda-q">Moving from descriptive analysis to verifiable mechanisms. The goal is not just to show what happens inside a model, but to test whether an internal mechanism actually drives its behaviour.</p>
+          <p class="prop">Observed Mechanism <span class="neq">≠</span> Causal Mechanism</p>
+          <ul class="tags"><li>causal intervention</li><li>representation geometry</li><li>feature attribution</li><li>attention faithfulness</li><li>internal confidence signals</li><li>functional specialisation</li></ul>
+          <p class="mywork">my work →
+            <a href="https://arxiv.org/abs/2605.09850" target="_blank" rel="noopener">Routing-conditional calibration</a>
+            <a href="https://arxiv.org/abs/2508.08547" target="_blank" rel="noopener">Calibration Attention</a>
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ============ RESEARCH GROUP ============ -->
   <section class="section section-alt" id="lab">
     <div class="container">
-      <h2 class="section-title"><span class="tick">//</span> Research Group — DT Lab</h2>
+      <h2 class="section-title"><span class="tick">04 //</span> Research Group — DT Lab</h2>
       <p class="lab-intro">
         The <strong>Data Transpose (DT) Lab</strong> at Adelaide University focuses on AI, big data,
         and cloud-computing research aimed at transforming industries through cutting-edge technology.
@@ -367,7 +463,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>© <span id="yr">2026</span> Eagle W. H. Liang · Built with plain HTML &amp; CSS — no frameworks, no trackers.</p>
+    <p>© <span id="yr">2026</span> Eagle W. H. Liang · plain HTML/CSS/JS — no frameworks, no trackers.</p>
     <p>
       <a href="mailto:w.liang@adelaide.edu.au">Email</a> ·
       <a href="https://scholar.google.com/citations?user=3f4N-oQAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a> ·
@@ -377,7 +473,7 @@
   </div>
 </footer>
 
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="site.js" defer></script>
 </body>
 </html>
 
